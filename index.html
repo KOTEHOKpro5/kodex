@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Кодекс Звездина</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg1: #0a0a2e;
+      --bg2: #17174a;
+      --card: rgba(255, 255, 255, 0.05);
+      --gold: #d4af37;
+      --gold2: #f0d060;
+      --text: #ffffff;
+      --muted: #a8a8b3;
+      --line: rgba(212, 175, 55, 0.25);
+      --wa: #25d366;
+      --danger: #ff6b6b;
+      --success: #6ee7a1;
+    }
+
+    body {
+      font-family: Georgia, serif;
+      background: linear-gradient(135deg, var(--bg1), var(--bg2));
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    a { color: inherit; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .brand-icon { font-size: 30px; }
+
+    .brand-title {
+      font-size: 22px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .brand-subtitle {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .header-contacts {
+      text-align: right;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .header-contacts a {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .auth-buttons {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-header-login {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-header-login:hover { background: rgba(212, 175, 55, 0.1); }
+
+    .btn-header-register {
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: #17173a;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-header-register:hover { transform: translateY(-1px); }
+
+    .user-info {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .user-info.show { display: flex; }
+
+    .user-email { color: var(--gold); font-weight: bold; }
+
+    .btn-logout {
+      background: transparent;
+      border: 1px solid #555;
+      color: #999;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .btn-logout:hover { border-color: var(--danger); color: var(--danger); }
+
+    .hero {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 70px 20px 40px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 52px;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      margin-bottom: 14px;
+      text-shadow: 0 0 30px rgba(212, 175, 55, 0.35);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 18px;
+      margin-bottom: 32px;
+    }
+
+    .divider {
+      width: 80px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold), var(--gold2));
+      margin: 0 auto 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-main, .btn-secondary {
+      border: none;
+      border-radius: 999px;
+      padding: 16px 30px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn-main {
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: #12122b;
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.25);
+    }
+
+    .btn-main:hover { transform: translateY(-2px); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--gold);
+      border: 2px solid var(--gold);
+    }
+
+    .btn-secondary:hover { background: rgba(212, 175, 55, 0.1); }
+
+    .features {
+      max-width: 1100px;
+      margin: 0 auto 30px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .feature {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .feature-icon { font-size: 34px; margin-bottom: 10px; }
+
+    .feature h3 { color: var(--gold); font-size: 17px; margin-bottom: 8px; }
+
+    .feature p { color: var(--muted); font-size: 14px; line-height: 1.6; }
+
+    .section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .chat-box {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.22);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+    }
+
+    .chat-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(212, 175, 55, 0.06);
+    }
+
+    .chat-top .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: #17173a;
+    }
+
+    .chat-top h2 { font-size: 17px; color: var(--gold); margin-bottom: 2px; }
+    .chat-top p { font-size: 12px; color: var(--muted); }
+
+    .chat-status {
+      margin-left: auto;
+      font-size: 12px;
+      color: var(--success);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .messages {
+      min-height: 420px;
+      max-height: 520px;
+      overflow-y: auto;
+      padding: 22px;
+      scroll-behavior: smooth;
+    }
+
+    .messages::-webkit-scrollbar { width: 8px; }
+    .messages::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.2);
+      border-radius: 20px;
+    }
+
+    .msg {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 18px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .msg.user { flex-direction: row-reverse; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .msg-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      margin-top: 2px;
+    }
+
+    .msg.bot .msg-avatar {
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: #17173a;
+    }
+
+    .msg.user .msg-avatar { background: rgba(255,255,255,0.12); }
+
+    .msg-content { max-width: 78%; }
+
+    .msg-name {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .msg.user .msg-name { text-align: right; }
+
+    .msg-bubble {
+      border-radius: 18px;
+      padding: 14px 16px;
+      line-height: 1.7;
+      font-size: 14px;
+      word-wrap: break-word;
+    }
+
+    .msg.bot .msg-bubble {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(212, 175, 55, 0.14);
+      color: #eaeaea;
+      border-top-left-radius: 4px;
+    }
+
+    .msg.user .msg-bubble {
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: #17173a;
+      border-top-right-radius: 4px;
+      font-weight: 600;
+    }
+
+    .typing { display: none; }
+    .typing.show { display: flex; }
+
+    .typing-dots {
+      display: flex;
+      gap: 5px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(212, 175, 55, 0.14);
+      padding: 14px 16px;
+      border-radius: 18px;
+      border-top-left-radius: 4px;
+    }
+
+    .typing-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      animation: bounce 1.2s infinite;
+    }
+
+    .typing-dots span:nth-child(2) { animation-delay: 0.15s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.3s; }
+
+    @keyframes bounce {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.35; }
+      30% { transform: translateY(-6px); opacity: 1; }
+    }
+
+    .chat-bottom {
+      border-top: 1px solid var(--line);
+      padding: 18px;
+      background: rgba(0, 0, 0, 0.18);
+    }
+
+    .input-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-end;
+    }
+
+    #userInput {
+      width: 100%;
+      min-height: 54px;
+      max-height: 180px;
+      resize: vertical;
+      border-radius: 16px;
+      border: 2px solid rgba(212, 175, 55, 0.22);
+      background: rgba(255,255,255,0.05);
+      color: #fff;
+      padding: 15px 16px;
+      font-size: 15px;
+      font-family: Georgia, serif;
+      outline: none;
+    }
+
+    #userInput:focus { border-color: var(--gold); }
+    #userInput::placeholder { color: #7f7f8d; }
+
+    .btn-send {
+      flex-shrink: 0;
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      border: none;
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: #17173a;
+      font-size: 22px;
+      cursor: pointer;
+      transition: 0.2s ease;
+      font-weight: bold;
+    }
+
+    .btn-send:hover { transform: scale(1.04); }
+    .btn-send:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    .note {
+      margin-top: 10px;
+      text-align: center;
+      color: #737382;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .promo {
+      display: none;
+      margin-top: 18px;
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px;
+      text-align: center;
+    }
+
+    .promo.show { display: block; }
+    .promo p { color: #ddd; margin-bottom: 14px; line-height: 1.6; }
+    .promo strong { color: var(--gold); }
+
+    .tariffs { display: none; margin-top: 28px; }
+    .tariffs.show { display: block; animation: fadeIn 0.3s ease; }
+
+    .section-title {
+      text-align: center;
+      color: var(--gold);
+      font-size: 30px;
+      margin-bottom: 8px;
+      letter-spacing: 1.5px;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 30px;
+      font-size: 14px;
+    }
+
+    .tariffs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .tariff {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 28px 22px;
+      text-align: center;
+      transition: 0.25s ease;
+      position: relative;
+    }
+
+    .tariff:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+      box-shadow: 0 15px 35px rgba(212, 175, 55, 0.12);
+    }
+
+    .tariff.hot {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    .badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: var(--gold);
+      color: #17173a;
+      font-size: 10px;
+      font-weight: bold;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .tariff-icon { font-size: 42px; margin-bottom: 14px; }
+
+    .tariff-name {
+      color: var(--gold);
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .tariff-desc {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 18px;
+      min-height: 50px;
+    }
+
+    .tariff-price { font-size: 34px; font-weight: bold; margin-bottom: 4px; }
+
+    .tariff-price-sub {
+      color: #747484;
+      font-size: 12px;
+      margin-bottom: 18px;
+    }
+
+    .tariff-old-price {
+      color: #666;
+      text-decoration: line-through;
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+
+    .tariff-save {
+      color: var(--success);
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 14px;
+    }
+
+    .tariff-features {
+      list-style: none;
+      text-align: left;
+      margin-bottom: 22px;
+    }
+
+    .tariff-features li {
+      position: relative;
+      padding-left: 18px;
+      color: #ddd;
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 7px;
+    }
+
+    .tariff-features li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-weight: bold;
+    }
+
+    .btn-buy {
+      width: 100%;
+      padding: 13px;
+      border-radius: 999px;
+      border: 2px solid var(--gold);
+      background: transparent;
+      color: var(--gold);
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn-buy:hover {
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: #17173a;
+    }
+
+    .tariff.hot .btn-buy {
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: #17173a;
+    }
+
+    .contacts {
+      margin-top: 36px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 34px 24px;
+      text-align: center;
+    }
+
+    .contacts h3 {
+      color: var(--gold);
+      font-size: 24px;
+      margin-bottom: 22px;
+    }
+
+    .contact-item {
+      margin-bottom: 12px;
+      color: #ddd;
+      line-height: 1.6;
+    }
+
+    .contact-item a {
+      color: var(--gold);
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .wa-btn {
+      display: inline-block;
+      margin-top: 18px;
+      background: var(--wa);
+      color: #fff;
+      text-decoration: none;
+      padding: 14px 26px;
+      border-radius: 999px;
+      font-weight: bold;
+      transition: 0.2s ease;
+    }
+
+    .wa-btn:hover { transform: translateY(-2px); }
+
+    footer {
+      margin-top: 50px;
+      border-top: 1px solid rgba(212, 175, 55, 0.16);
+      padding: 24px;
+      text-align: center;
+      color: #6f6f7e;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    footer span { color: var(--gold); }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+
+    .modal-bg.show { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 420px;
+      background: linear-gradient(135deg, #111137, #1a1a4e);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 32px 24px;
+      text-align: center;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .modal h3 {
+      color: var(--gold);
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .modal p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .auth-form input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+      font-family: Georgia, serif;
+      transition: border 0.2s;
+    }
+
+    .auth-form input:focus { border-color: var(--gold); }
+    .auth-form input::placeholder { color: #666; }
+
+    .btn-auth {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: #17173a;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .auth-switch {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    .auth-switch a {
+      color: var(--gold);
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .auth-error {
+      color: var(--danger);
+      font-size: 13px;
+      margin-top: -6px;
+      display: none;
+    }
+
+    .auth-error.show { display: block; }
+
+    .modal-price {
+      font-size: 40px;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .modal-period {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .btn-pay {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: #17173a;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+
+    .btn-cancel {
+      border: 1px solid #55556b;
+      background: transparent;
+      color: #b3b3c3;
+      padding: 12px 26px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .btn-cancel:hover { border-color: var(--danger); color: var(--danger); }
+
+    @media (max-width: 1050px) {
+      .tariffs-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 980px) {
+      .features { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner { flex-direction: column; text-align: center; }
+      .header-right { flex-direction: column; align-items: center; gap: 10px; }
+      .hero h1 { font-size: 32px; letter-spacing: 2px; }
+      .hero p { font-size: 15px; }
+      .input-row { flex-direction: column; }
+      .btn-send { width: 100%; }
+      .msg-content { max-width: 100%; }
+      .tariffs-grid { grid-template-columns: 1fr; }
+      .chat-status { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">⚖️</div>
+        <div>
+          <div class="brand-title">Кодекс Звездина</div>
+          <div class="brand-subtitle">Круглосуточная юридическая консультация</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="header-contacts">
+          <div>Техническая поддержка: <strong>MAX</strong></div>
+          <div>Телефон / WhatsApp: <a href="tel:+79933555655">8 993 355-56-55</a></div>
+        </div>
+        <div class="auth-buttons" id="authButtons">
+          <button class="btn-header-login" onclick="openAuthModal('login')">Войти</button>
+          <button class="btn-header-register" onclick="openAuthModal('register')">Регистрация</button>
+        </div>
+        <div class="user-info" id="userInfo">
+          <span class="user-email" id="userEmailDisplay"></span>
+          <button class="btn-logout" onclick="logout()">Выйти</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>КОДЕКС ЗВЕЗДИНА</h1>
+    <p>Круглосуточная юридическая консультация</p>
+    <div class="divider"></div>
+    <div class="hero-actions">
+      <button class="btn-main" onclick="scrollToChat()">Задать вопрос</button>
+      <button class="btn-secondary" onclick="scrollToContacts()">Контакты</button>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="feature">
+      <div class="feature-icon">👨‍⚖️</div>
+      <h3>Опытные юристы</h3>
+      <p>Консультации от практикующих специалистов с многолетним опытом в различных отраслях права.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">⚡</div>
+      <h3>Быстро и удобно</h3>
+      <p>Задайте вопрос и получите профессиональный ответ. Без лишней бюрократии.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🔒</div>
+      <h3>Конфиденциально</h3>
+      <p>Полная защита ваших данных. Информация используется только для консультации.</p>
+    </div>
+  </section>
+
+  <section class="section" id="chatSection">
+    <div class="chat-box">
+      <div class="chat-top">
+        <div class="avatar">⚖️</div>
+        <div>
+          <h2>Юридическая консультация</h2>
+          <p>Опишите вашу ситуацию — мы поможем разобраться</p>
+        </div>
+        <div class="chat-status">
+          <span class="dot"></span>
+          Юрист на связи
+        </div>
+      </div>
+
+      <div class="messages" id="chatMessages">
+        <div class="msg bot">
+          <div class="msg-avatar">⚖️</div>
+          <div class="msg-content">
+            <div class="msg-name">Юрист-консультант</div>
+            <div class="msg-bubble">
+              Здравствуйте! Добро пожаловать в «Кодекс Звездина».<br><br>
+              Опишите вашу юридическую ситуацию, и я дам <strong>предварительную консультацию</strong>.<br><br>
+              После этого вы сможете выбрать подходящий тариф для неограниченного доступа к консультациям.
+            </div>
+          </div>
+        </div>
+        <div class="msg bot typing" id="typingMsg">
+          <div class="msg-avatar">⚖️</div>
+          <div class="msg-content">
+            <div class="msg-name">Юрист-консультант</div>
+            <div class="typing-dots">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-bottom">
+        <div class="input-row">
+          <textarea
+            id="userInput"
+            placeholder="Опишите вашу ситуацию, например: могут ли меня уволить во время больничного?"
+            onkeydown="handleKey(event)"
+          ></textarea>
+          <button class="btn-send" id="sendBtn" onclick="sendMsg()">➤</button>
+        </div>
+        <div class="note">
+          Предварительная консультация носит ознакомительный характер. Для полного доступа выберите тариф.
+        </div>
+      </div>
+    </div>
+
+    <div class="promo" id="promoBanner">
+      <p>Хотите получить <strong>неограниченный доступ к юридическим консультациям</strong>?</p>
+      <button class="btn-main" onclick="showTariffs()">Выбрать тариф</button>
+    </div>
+
+    <div class="tariffs" id="tariffsSection">
+      <h2 class="section-title">Выберите тариф</h2>
+      <p class="section-sub">Безлимитные юридические консультации по выгодной цене</p>
+
+      <div class="tariffs-grid">
+        <div class="tariff">
+          <div class="tariff-icon">💬</div>
+          <div class="tariff-name">Разовый</div>
+          <div class="tariff-desc">Один юридический запрос с подробным ответом</div>
+          <div class="tariff-price">99 ₽</div>
+          <div class="tariff-price-sub">за 1 запрос</div>
+          <ul class="tariff-features">
+            <li>1 юридический вопрос</li>
+            <li>Подробный ответ</li>
+            <li>Ссылки на законы</li>
+          </ul>
+          <button class="btn-buy" onclick="handleBuy('Разовый', 99, 'Один юридический запрос', '1 запрос')">Выбрать</button>
+        </div>
+
+        <div class="tariff">
+          <div class="tariff-icon">☀️</div>
+          <div class="tariff-name">Дневной</div>
+          <div class="tariff-desc">Безлимитные консультации в течение 24 часов</div>
+          <div class="tariff-price">499 ₽</div>
+          <div class="tariff-price-sub">за 24 часа</div>
+          <div class="tariff-save">Экономия ~80% от разовых запросов</div>
+          <ul class="tariff-features">
+            <li>Безлимитные запросы</li>
+            <li>Доступ 24 часа</li>
+            <li>Подробные ответы</li>
+            <li>Ссылки на законы</li>
+          </ul>
+          <button class="btn-buy" onclick="handleBuy('Дневной', 499, 'Безлимит на 24 часа', '24 часа')">Выбрать</button>
+        </div>
+
+        <div class="tariff hot">
+          <div class="badge">ВЫГОДНО</div>
+          <div class="tariff-icon">📅</div>
+          <div class="tariff-name">Недельный</div>
+          <div class="tariff-desc">Безлимитные консультации в течение 7 дней</div>
+          <div class="tariff-old-price">3 493 ₽</div>
+          <div class="tariff-price">2 499 ₽</div>
+          <div class="tariff-price-sub">за 7 дней</div>
+          <div class="tariff-save">Экономия 994 ₽</div>
+          <ul class="tariff-features">
+            <li>Безлимитные запросы</li>
+            <li>Доступ 7 дней</li>
+            <li>Подробные ответы</li>
+            <li>Ссылки на законы</li>
+            <li>Приоритетная обработка</li>
+          </ul>
+          <button class="btn-buy" onclick="handleBuy('Недельный', 2499, 'Безлимит на 7 дней', '7 дней')">Выбрать</button>
+        </div>
+
+        <div class="tariff">
+          <div class="tariff-icon">👑</div>
+          <div class="tariff-name">Месячный</div>
+          <div class="tariff-desc">Безлимитные консультации в течение 30 дней</div>
+          <div class="tariff-old-price">14 970 ₽</div>
+          <div class="tariff-price">4 999 ₽</div>
+          <div class="tariff-price-sub">за 30 дней</div>
+          <div class="tariff-save">Экономия 9 971 ₽</div>
+          <ul class="tariff-features">
+            <li>Безлимитные запросы</li>
+            <li>Доступ 30 дней</li>
+            <li>Подробные ответы</li>
+            <li>Ссылки на законы</li>
+            <li>Приоритетная обработка</li>
+            <li>Персональная поддержка</li>
+          </ul>
+          <button class="btn-buy" onclick="handleBuy('Месячный', 4999, 'Безлимит на 30 дней', '30 дней')">Выбрать</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="contacts" id="contactsSection">
+      <h3>Контакты</h3>
+      <div class="contact-item">Техническая поддержка: <strong>MAX</strong></div>
+      <div class="contact-item">Телефон: <a href="tel:+79933555655">8 993 355-56-55</a></div>
+      <div class="contact-item">Связь: WhatsApp</div>
+      <a class="wa-btn" href="https://wa.me/79933555655" target="_blank">Написать в WhatsApp</a>
+    </div>
+  </section>
+
+  <footer>
+    © 2024 <span>Кодекс Звездина</span><br />
+    Информация на сайте носит справочный характер и не является публичной офертой.
+  </footer>
+
+  <!-- МОДАЛЬНОЕ ОКНО: РЕГИСТРАЦИЯ / ВХОД -->
+  <div class="modal-bg" id="authModal">
+    <div class="modal">
+      <div id="registerForm">
+        <h3>Регистрация</h3>
+        <p>Создайте аккаунт, чтобы оформить подписку и получить доступ к консультациям</p>
+        <div class="auth-form">
+          <input type="email" id="regEmail" placeholder="Ваш email" />
+          <input type="password" id="regPassword" placeholder="Придумайте пароль" />
+          <input type="password" id="regPassword2" placeholder="Повторите пароль" />
+          <div class="auth-error" id="regError"></div>
+          <button class="btn-auth" onclick="register()">Зарегистрироваться</button>
+        </div>
+        <div class="auth-switch">
+          Уже есть аккаунт? <a onclick="switchToLogin()">Войти</a>
+        </div>
+        <div style="margin-top: 14px;">
+          <button class="btn-cancel" onclick="closeAuthModal()">Отмена</button>
+        </div>
+      </div>
+      <div id="loginForm" style="display:none;">
+        <h3>Вход</h3>
+        <p>Войдите, чтобы продолжить</p>
+        <div class="auth-form">
+          <input type="email" id="loginEmail" placeholder="Ваш email" />
+          <input type="password" id="loginPassword" placeholder="Ваш пароль" />
+          <div class="auth-error" id="loginError"></div>
+          <button class="btn-auth" onclick="login()">Войти</button>
+        </div>
+        <div class="auth-switch">
+          Нет аккаунта? <a onclick="switchToRegister()">Зарегистрироваться</a>
+        </div>
+        <div style="margin-top: 14px;">
+          <button class="btn-cancel" onclick="closeAuthModal()">Отмена</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО: ОПЛАТА -->
+  <div class="modal-bg" id="payModal">
+    <div class="modal">
+      <h3 id="payTariffName"></h3>
+      <p id="payTariffDesc"></p>
+      <div class="modal-price" id="payPrice"></div>
+      <div class="modal-period" id="payPeriod"></div>
+      <button class="btn-pay" onclick="pay()">💳 Оплатить</button>
+      <button class="btn-cancel" onclick="closePayModal()">Отмена</button>
+    </div>
+  </div>
+
+  <script>
+    const SYSTEM_PROMPT = `Ты — профессиональный юрист-консультант сервиса "Кодекс Звездина".
+Ты даёшь консультации по российскому законодательству.
+Никогда не упоминай что ты искусственный интеллект, нейросеть, бот или программа.
+Веди себя как опытный практикующий юрист.
+Отвечай только на русском языке.
+Формулируй ответ структурированно, профессионально и уверенно.
+Если уместно — ссылайся на конкретные статьи законов.
+Если данных недостаточно — задай уточняющие вопросы.
+В конце каждого ответа добавляй фразу:
+"Для получения неограниченного доступа к консультациям выберите подходящий тариф."`;
+
+    let chatHistory = [{ role: "system", content: SYSTEM_PROMPT }];
+    let selectedTariff = null;
+    let pendingTariff = null;
+
+    const FREE_LIMIT = 1;
+    let freeUsed = parseInt(localStorage.getItem("freeUsed") || "0");
+    let hasPaid = localStorage.getItem("hasPaid") === "true";
+
+    function canAsk() {
+      if (hasPaid) return true;
+      if (freeUsed < FREE_LIMIT) return true;
+      return false;
+    }
+
+    function useFreeQuestion() {
+      if (!hasPaid) {
+        freeUsed++;
+        localStorage.setItem("freeUsed", freeUsed.toString());
+      }
+    }
+
+    function showBlockMessage() {
+      addMsg(
+        "Вы использовали бесплатную консультацию.\n\n" +
+        "Для продолжения работы с юристом выберите подходящий тариф:\n\n" +
+        "💬 Разовый запрос — 99 ₽\n" +
+        "☀️ Дневной (безлимит 24ч) — 499 ₽\n" +
+        "📅 Недельный (безлимит 7 дней) — 2 499 ₽\n" +
+        "👑 Месячный (безлимит 30 дней) — 4 999 ₽\n\n" +
+        "Нажмите кнопку «Выбрать тариф» ниже.",
+        "bot"
+      );
+      document.getElementById("promoBanner").classList.add("show");
+      showTariffs();
+    }
+
+    function checkAuth() {
+      const token = localStorage.getItem("token");
+      const email = localStorage.getItem("email");
+      hasPaid = localStorage.getItem("hasPaid") === "true";
+
+      if (token && email) {
+        document.getElementById("authButtons").style.display = "none";
+        document.getElementById("userInfo").classList.add("show");
+        document.getElementById("userEmailDisplay").textContent = email;
+      } else {
+        document.getElementById("authButtons").style.display = "flex";
+        document.getElementById("userInfo").classList.remove("show");
+      }
+    }
+
+    function isLoggedIn() {
+      return !!localStorage.getItem("token");
+    }
+
+    function openAuthModal(mode) {
+      document.getElementById("authModal").classList.add("show");
+      if (mode === "login") showLoginForm();
+      else showRegisterForm();
+    }
+
+    function closeAuthModal() {
+      document.getElementById("authModal").classList.remove("show");
+      pendingTariff = null;
+    }
+
+    function showRegisterForm() {
+      document.getElementById("registerForm").style.display = "block";
+      document.getElementById("loginForm").style.display = "none";
+      clearErrors();
+    }
+
+    function showLoginForm() {
+      document.getElementById("registerForm").style.display = "none";
+      document.getElementById("loginForm").style.display = "block";
+      clearErrors();
+    }
+
+    function switchToLogin() { showLoginForm(); }
+    function switchToRegister() { showRegisterForm(); }
+
+    function clearErrors() {
+      document.getElementById("regError").classList.remove("show");
+      document.getElementById("loginError").classList.remove("show");
+    }
+
+    function showError(id, text) {
+      const el = document.getElementById(id);
+      el.textContent = text;
+      el.classList.add("show");
+    }
+
+    async function register() {
+      const email = document.getElementById("regEmail").value.trim();
+      const password = document.getElementById("regPassword").value;
+      const password2 = document.getElementById("regPassword2").value;
+
+      if (!email || !password) return showError("regError", "Заполните все поля");
+      if (password !== password2) return showError("regError", "Пароли не совпадают");
+      if (password.length < 6) return showError("regError", "Пароль — минимум 6 символов");
+
+      try {
+        const res = await fetch("/api/register", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if (!res.ok) return showError("regError", data.error || "Ошибка регистрации");
+
+        localStorage.setItem("token", data.token);
+        localStorage.setItem("email", email);
+        closeAuthModal();
+        checkAuth();
+
+        if (pendingTariff) {
+          openPayModal(pendingTariff.name, pendingTariff.price, pendingTariff.desc, pendingTariff.period);
+        }
+      } catch (e) {
+        showError("regError", "Ошибка соединения с сервером");
+      }
+    }
+
+    async function login() {
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value;
+
+      if (!email || !password) return showError("loginError", "Заполните все поля");
+
+      try {
+        const res = await fetch("/api/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if (!res.ok) return showError("loginError", data.error || "Неверный email или пароль");
+
+        localStorage.setItem("token", data.token);
+        localStorage.setItem("email", email);
+        closeAuthModal();
+        checkAuth();
+
+        if (pendingTariff) {
+          openPayModal(pendingTariff.name, pendingTariff.price, pendingTariff.desc, pendingTariff.period);
+        }
+      } catch (e) {
+        showError("loginError", "Ошибка соединения с сервером");
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem("token");
+      localStorage.removeItem("email");
+      localStorage.removeItem("hasPaid");
+      hasPaid = false;
+      checkAuth();
+    }
+
+    function escapeHtml(text) {
+      return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function formatMessage(text) {
+      return escapeHtml(text).replace(/\n/g, "<br>").replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
+    }
+
+    function addMsg(text, role) {
+      const container = document.getElementById("chatMessages");
+      const typing = document.getElementById("typingMsg");
+      const div = document.createElement("div");
+      div.className = `msg ${role}`;
+      const avatar = role === "bot" ? "⚖️" : "👤";
+      const name = role === "bot" ? "Юрист-консультант" : "Вы";
+      div.innerHTML = `
+        <div class="msg-avatar">${avatar}</div>
+        <div class="msg-content">
+          <div class="msg-name">${name}</div>
+          <div class="msg-bubble">${formatMessage(text)}</div>
+        </div>`;
+      container.insertBefore(div, typing);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    async function sendMsg() {
+      const input = document.getElementById("userInput");
+      const sendBtn = document.getElementById("sendBtn");
+      const typing = document.getElementById("typingMsg");
+      const text = input.value.trim();
+      if (!text) return;
+
+      if (!canAsk()) {
+        addMsg(text, "user");
+        input.value = "";
+        showBlockMessage();
+        return;
+      }
+
+      addMsg(text, "user");
+      input.value = "";
+      autoResizeTextarea();
+      sendBtn.disabled = true;
+      typing.classList.add("show");
+      document.getElementById("chatMessages").scrollTop = 99999;
+      chatHistory.push({ role: "user", content: text });
+
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ messages: chatHistory })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Ошибка сервера");
+
+        const reply = data.reply || "Попробуйте позже.";
+        addMsg(reply, "bot");
+        chatHistory.push({ role: "assistant", content: reply });
+
+        useFreeQuestion();
+
+        if (freeUsed >= FREE_LIMIT && !hasPaid) {
+          document.getElementById("promoBanner").classList.add("show");
+        }
+
+      } catch (error) {
+        addMsg("Извините, в данный момент все юристы заняты. Попробуйте через несколько минут или свяжитесь с нами: 8 993 355-56-55", "bot");
+      } finally {
+        typing.classList.remove("show");
+        sendBtn.disabled = false;
+      }
+    }
+
+    function handleKey(event) {
+      if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        sendMsg();
+      }
+    }
+
+    function autoResizeTextarea() {
+      const textarea = document.getElementById("userInput");
+      textarea.style.height = "54px";
+      textarea.style.height = Math.min(textarea.scrollHeight, 180) + "px";
+    }
+
+    document.getElementById("userInput").addEventListener("input", autoResizeTextarea);
+
+    function showTariffs() {
+      const section = document.getElementById("tariffsSection");
+      section.classList.add("show");
+      section.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function handleBuy(name, price, desc, period) {
+      if (!isLoggedIn()) {
+        pendingTariff = { name, price, desc, period };
+        openAuthModal("register");
+      } else {
+        openPayModal(name, price, desc, period);
+      }
+    }
+
+    function openPayModal(name, price, desc, period) {
+      selectedTariff = { name, price, desc, period };
+      document.getElementById("payTariffName").textContent = "Тариф: " + name;
+      document.getElementById("payTariffDesc").textContent = desc;
+      document.getElementById("payPrice").textContent = price.toLocaleString("ru-RU") + " ₽";
+      document.getElementById("payPeriod").textContent = "Период: " + period;
+      document.getElementById("payModal").classList.add("show");
+    }
+
+    function closePayModal() {
+      document.getElementById("payModal").classList.remove("show");
+    }
+
+    function pay() {
+      if (!selectedTariff) return;
+
+      localStorage.setItem("hasPaid", "true");
+      hasPaid = true;
+
+      alert(
+        "✅ Оплата прошла успешно!\n\n" +
+        "Тариф: " + selectedTariff.name + "\n" +
+        "Сумма: " + selectedTariff.price.toLocaleString("ru-RU") + " ₽\n" +
+        "Период: " + selectedTariff.period + "\n\n" +
+        "Теперь у вас неограниченный доступ к консультациям."
+      );
+
+      closePayModal();
+
+      addMsg(
+        "✅ Оплата прошла успешно! Тариф «" + selectedTariff.name + "» активирован.\n\n" +
+        "Теперь вы можете задавать неограниченное количество вопросов. Чем могу помочь?",
+        "bot"
+      );
+    }
+
+    function scrollToChat() {
+      document.getElementById("chatSection").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function scrollToContacts() {
+      document.getElementById("contactsSection").scrollIntoView({ behavior: "smooth" });
+    }
+
+    document.getElementById("authModal").addEventListener("click", function(e) {
+      if (e.target === this) closeAuthModal();
+    });
+
+    document.getElementById("payModal").addEventListener("click", function(e) {
+      if (e.target === this) closePayModal();
+    });
+
+    checkAuth();
+  </script>
+</body>
+</html>
